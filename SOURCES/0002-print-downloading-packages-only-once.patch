@@ -1,7 +1,7 @@
 From 15837579fef30f1e8fe1aa3017eb5441caf3f09c Mon Sep 17 00:00:00 2001
 From: Igor Gnatenko <ignatenko@redhat.com>
 Date: Fri, 17 Feb 2017 21:46:28 +0100
-Subject: [PATCH 2/2] print downloading packages only once
+Subject: [PATCH 2/3] print downloading packages only once
 
 Signed-off-by: Igor Gnatenko <ignatenko@redhat.com>
 ---

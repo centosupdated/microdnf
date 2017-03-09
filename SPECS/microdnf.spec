@@ -8,8 +8,8 @@
 
 Name:           microdnf
 Version:        2
-Release:        2%{?dist}.1.1
-Summary:        Micro DNF
+Release:        3%{?dist}.1.1
+Summary:        The microdnf package contains a limited functionality package manager written in C
 
 License:        GPLv3+ and LGPLv2+
 URL:            https://github.com/rpm-software-management/microdnf
@@ -17,6 +17,7 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        https://download.gnome.org/sources/libpeas/1.20/libpeas-1.20.0.tar.xz
 Patch0001:      0001-use-bundled-libpeas-in-case-proper-one-not-found.patch
 Patch0002:      0002-print-downloading-packages-only-once.patch
+Patch0003:      0003-do-not-fail-on-empty-transactions.patch
 
 BuildRequires:  gcc
 BuildRequires:  %{buildsys_req}
@@ -30,7 +31,7 @@ BuildRequires:  intltool
 Provides:       bundled(libpeas) = 1.20.0
 
 %description
-%{summary}.
+%{summary}. Supports basic commands like install, update and remove.
 
 %prep
 %autosetup -p1 -a1
@@ -63,8 +64,11 @@ popd
 %{_bindir}/%{name}
 
 %changelog
+* Mon Mar 6 2017 Jan Silhan <jsilhan@redhat.com> - 2-3
+- do not fail on empty transactions + extended summary
+
 * Mon Feb 20 2017 Jan Silhan <jsilhan@redhat.com> - 2-2
-- print downloading packages only once 
+- print downloading packages only once
 
 * Mon Dec 12 2016 Jan Silhan <jsilhan@redhat.com> - 2-1
 - Update to 2
