@@ -8,34 +8,27 @@
 
 Name:           microdnf
 Version:        2
-Release:        3%{?dist}.1.1
+Release:        4%{?dist}
 Summary:        The microdnf package contains a limited functionality package manager written in C
 
-License:        GPLv3+ and LGPLv2+
+License:        GPLv3+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        https://download.gnome.org/sources/libpeas/1.20/libpeas-1.20.0.tar.xz
-Patch0001:      0001-use-bundled-libpeas-in-case-proper-one-not-found.patch
-Patch0002:      0002-print-downloading-packages-only-once.patch
-Patch0003:      0003-do-not-fail-on-empty-transactions.patch
+Patch0001:      0001-print-downloading-packages-only-once.patch
+Patch0002:      0002-do-not-fail-on-empty-transactions.patch
 
 BuildRequires:  gcc
 BuildRequires:  %{buildsys_req}
 BuildRequires:  pkgconfig(glib-2.0) >= 2.44.0
 BuildRequires:  pkgconfig(gobject-2.0) >= 2.44.0
+BuildRequires:  pkgconfig(libpeas-1.0) >= 1.20.0
 BuildRequires:  pkgconfig(libdnf) >= 0.7.0
-BuildRequires:  pkgconfig(gmodule-2.0) >= 2.38.0
-BuildRequires:  pkgconfig(gio-2.0) >= 2.32.0
-BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.39.0
-BuildRequires:  intltool
-Provides:       bundled(libpeas) = 1.20.0
 
 %description
 %{summary}. Supports basic commands like install, update and remove.
 
 %prep
-%autosetup -p1 -a1
-sed -i -e "s|URL https://download.gnome.org/sources/libpeas/1.20/libpeas-1.20.0.tar.xz|SOURCE_DIR \${CMAKE_CURRENT_LIST_DIR}/libpeas-1.20.0|" CMakeLists.txt
+%autosetup -p1
 
 %if %{buildsys} == "cmake"
 %build
@@ -59,11 +52,14 @@ popd
 %endif
 
 %files
-%license COPYING libpeas-1.20.0/COPYING
+%license COPYING
 %doc README.md
 %{_bindir}/%{name}
 
 %changelog
+* Thu Mar 23 2017 Igor Gnatenko <ignatenko@redhat.com> - 2-4
+- Unbundle libpeas
+
 * Mon Mar 6 2017 Jan Silhan <jsilhan@redhat.com> - 2-3
 - do not fail on empty transactions + extended summary
 

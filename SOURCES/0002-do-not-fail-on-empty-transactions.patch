@@ -1,7 +1,7 @@
 From 5b9caacf40e20e74298da29b0e5de525096c0e13 Mon Sep 17 00:00:00 2001
 From: Igor Gnatenko <ignatenko@redhat.com>
 Date: Sat, 4 Mar 2017 16:56:43 +0100
-Subject: [PATCH 3/3] do not fail on empty transactions
+Subject: [PATCH 2/2] do not fail on empty transactions
 
 Closes: https://github.com/rpm-software-management/microdnf/issues/3
 Signed-off-by: Igor Gnatenko <ignatenko@redhat.com>
@@ -125,5 +125,5 @@ index 33f7974..652d902 100644
      return FALSE;
    g_print ("Complete.\n");
 -- 
-2.7.4
+2.12.1
 
