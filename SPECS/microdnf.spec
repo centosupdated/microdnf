@@ -8,7 +8,7 @@
 
 Name:           microdnf
 Version:        2
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        The microdnf package contains a limited functionality package manager written in C
 
 License:        GPLv3+
@@ -57,6 +57,9 @@ popd
 %{_bindir}/%{name}
 
 %changelog
+* Fri May 18 2018 Daniel Mach <dmach@redhat.com> - 2-5
+- Rebuild on additional architectures
+
 * Thu Mar 23 2017 Igor Gnatenko <ignatenko@redhat.com> - 2-4
 - Unbundle libpeas
 
