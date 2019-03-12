@@ -8,7 +8,7 @@
 
 Name:           microdnf
 Version:        2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        The microdnf package contains a limited functionality package manager written in C
 
 License:        GPLv3+
@@ -16,13 +16,14 @@ URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0001:      0001-print-downloading-packages-only-once.patch
 Patch0002:      0002-do-not-fail-on-empty-transactions.patch
+Patch0003:      35.patch
 
 BuildRequires:  gcc
 BuildRequires:  %{buildsys_req}
 BuildRequires:  pkgconfig(glib-2.0) >= 2.44.0
 BuildRequires:  pkgconfig(gobject-2.0) >= 2.44.0
 BuildRequires:  pkgconfig(libpeas-1.0) >= 1.20.0
-BuildRequires:  pkgconfig(libdnf) >= 0.7.0
+BuildRequires:  pkgconfig(libdnf) >= 0.22.0
 
 %description
 %{summary}. Supports basic commands like install, update and remove.
@@ -57,6 +58,10 @@ popd
 %{_bindir}/%{name}
 
 %changelog
+* Thu Feb 28 2019 Daniel Mach <dmach@redhat.com> - 2-6
+- Rebuild against libdnf >= 0.22.0 with bumped soname
+- Stop calling dnf_context_set_yumdb_enabled() - it was dropped from libdnf
+
 * Fri May 18 2018 Daniel Mach <dmach@redhat.com> - 2-5
 - Rebuild on additional architectures
 
