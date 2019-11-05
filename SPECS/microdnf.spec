@@ -1,11 +1,14 @@
 Name:           microdnf
 Version:        3.0.1
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Micro DNF
 
 License:        GPLv3+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch0:         0001-Fix-minor-memory-leaks-RhBug1702283.patch
+Patch1:         0002-use-help2man-to-generate-a-man-page.patch
+Patch2:         0003-Fix-microdnf---help-coredump.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -14,6 +17,7 @@ BuildRequires:  pkgconfig(gobject-2.0) >= 2.44.0
 BuildRequires:  pkgconfig(libpeas-1.0) >= 1.20.0
 BuildRequires:  pkgconfig(libdnf) >= 0.7.0
 BuildRequires:  pkgconfig(smartcols)
+BuildRequires:  help2man
 
 %description
 %{summary}.
@@ -35,8 +39,16 @@ BuildRequires:  pkgconfig(smartcols)
 %license COPYING
 %doc README.md
 %{_bindir}/%{name}
+%{_mandir}/man8/%{name}.8*
 
 %changelog
+* Fri Aug 30 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 3.0.1-3
+- Fix microdnf --help coredump (RhBug:1744979)
+
+* Thu Aug 01 2019 Pavla Kratochvilova <pkratoch@redhat.com> - 3.0.1-2
+- Fix minor memory leaks (RhBug:1702283)
+- Use help2man to generate a man page (RhBug:1612520)
+
 * Wed Jun 27 2018 Jaroslav Mracek <jmracek@redhat.com> - 3.0.1-1
 - Update to 3.0.1
 
