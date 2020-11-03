@@ -1,22 +1,13 @@
-%global libdnf_version 0.38.0
+%global libdnf_version 0.43.1
 
 Name:           microdnf
-Version:        3.0.1
-Release:        8%{?dist}
-Summary:        Micro DNF
+Version:        3.4.0
+Release:        1%{?dist}
+Summary:        Minimal C implementation of DNF
 
 License:        GPLv3+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch1:         0001-Add-support-for-releasever.patch
-Patch2:         0002-Fix-minor-memory-leaks-RhBug1702283.patch
-Patch3:         0003-use-help2man-to-generate-a-man-page.patch
-Patch4:         0004-Fix-microdnf---help-coredump.patch
-Patch5:         0005-Allow-downgrade-for-all-transactions-microdnf-does-RhBug1725863.patch
-Patch6:         0006-Add-support-of-best-behavior.patch
-Patch7:         0007-Add-repolist-command-RhBug1584952.patch
-Patch8:         0008-Add-repoquery-command.patch
-Patch9:         0009-Fix-Dont-print-lines-with-null-in-transaction-report-RhBug-1691353.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -30,7 +21,17 @@ BuildRequires:  help2man
 Requires:       libdnf%{?_isa} >= %{libdnf_version}
 
 %description
-%{summary}.
+Micro DNF is a very minimal C implementation of DNF's install, upgrade,
+remove, repolist, and clean commands, designed to be used for doing simple
+packaging actions in containers when you don't need full-blown DNF and
+you want the tiniest useful containers possible.
+
+That is, you don't want any interpreter stack and you want the most
+minimal environment possible so you can build up to exactly what you need.
+
+This is not a substitute for DNF for real systems, and many of DNF's
+capabilities are intentionally not implemented in Micro DNF.
+
 
 %prep
 %autosetup -p1
@@ -48,10 +49,27 @@ Requires:       libdnf%{?_isa} >= %{libdnf_version}
 %files
 %license COPYING
 %doc README.md
+%{_mandir}/man8/microdnf.8*
 %{_bindir}/%{name}
-%{_mandir}/man8/%{name}.8*
 
 %changelog
+* Mon Apr 06 2020 Ales Matej <amatej@redhat.com> - 3.4.0-1
+- Update to 3.4.0
+- Fix: do not download metadata in remove command
+- Add reinstall command
+- Add "--setopt=tsflags=test" support
+- Add "--setopt=reposdir=<path>" and "--setopt=varsdir=<path1>,<path2>,..." support
+- Add "--config=<path_to_config_file>" support
+- Add "--disableplugin", "--enableplugin" support (RhBug:1781126)
+- Add "--noplugins" support
+- Add "--setopt=cachedir=<path_to_cache_directory>" support
+- Add "--installroot=<path_to_installroot_directory>" support
+- Add "--refresh" support
+- Support "install_weak_deps" conf option and "--setopt=install_weak_deps=0/1"
+- Respect reposdir from conf file
+- Respect "metadata_expire" conf file opton (RhBug:1771147)
+- [repolist] Print padding spaces only if output is terminal
+
 * Mon Jan 13 2020 Ales Matej <amatej@redhat.com> - 3.0.1-8
 - Fix: Don't print lines with (null) in transaction report (RhBug:1691353)
 
