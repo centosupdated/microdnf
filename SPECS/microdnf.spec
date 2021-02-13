@@ -1,14 +1,16 @@
-%global libdnf_version 0.43.1
+%global libdnf_version 0.55.0
 
 Name:           microdnf
 Version:        3.4.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Minimal C implementation of DNF
 
 License:        GPLv3+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         0001-Add-module-enable-disable-reset-command.patch
+Patch1:         0002-Add-support-for-setting-a-platform-module-ID.patch
+Patch2:         0003-Rename-update-command-to-upgrade-update-remain-as-compatibility-alias-RhBug-1905471.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -54,6 +56,10 @@ capabilities are intentionally not implemented in Micro DNF.
 %{_bindir}/%{name}
 
 %changelog
+* Fri Jan 29 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-3
+- Patch: Add support for setting a platform module ID
+- Rename "update" command to "upgrade", "update" remain as compatibility alias
+
 * Fri Jan 15 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-2
 - Patch: Add module enable/disable/reset command
 
