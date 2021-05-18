@@ -1,13 +1,17 @@
-%global libdnf_version 0.43.1
+%global libdnf_version 0.55.0-4
 
 Name:           microdnf
 Version:        3.4.0
-Release:        1%{?dist}
+Release:        4%{?dist}
 Summary:        Minimal C implementation of DNF
 
 License:        GPLv3+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch0:         0001-Add-module-enable-disable-reset-command.patch
+Patch1:         0002-Add-support-for-setting-a-platform-module-ID.patch
+Patch2:         0003-Rename-update-command-to-upgrade-update-remain-as-compatibility-alias-RhBug-1905471.patch
+Patch3:         0004-Print-info-about-obsoleted-packages-before-transaction-RhBug-1855542.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -53,6 +57,16 @@ capabilities are intentionally not implemented in Micro DNF.
 %{_bindir}/%{name}
 
 %changelog
+* Mon Feb 08 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-4
+- Print info about obsoleted packages before transaction (RhBug:1855542)
+
+* Fri Jan 29 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-3
+- Patch: Add support for setting a platform module ID
+- Rename "update" command to "upgrade", "update" remain as compatibility alias
+
+* Fri Jan 15 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-2
+- Patch: Add module enable/disable/reset command
+
 * Mon Apr 06 2020 Ales Matej <amatej@redhat.com> - 3.4.0-1
 - Update to 3.4.0
 - Fix: do not download metadata in remove command
