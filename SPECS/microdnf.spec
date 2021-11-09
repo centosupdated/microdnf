@@ -1,17 +1,14 @@
-%global libdnf_version 0.55.0-4
+%global libdnf_version 0.62.0
 
 Name:           microdnf
-Version:        3.4.0
-Release:        4%{?dist}
-Summary:        Minimal C implementation of DNF
+Version:        3.8.0
+Release:        2%{?dist}
+Summary:        Lightweight implementation of DNF in C
 
-License:        GPLv3+
+License:        GPLv2+
 URL:            https://github.com/rpm-software-management/microdnf
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         0001-Add-module-enable-disable-reset-command.patch
-Patch1:         0002-Add-support-for-setting-a-platform-module-ID.patch
-Patch2:         0003-Rename-update-command-to-upgrade-update-remain-as-compatibility-alias-RhBug-1905471.patch
-Patch3:         0004-Print-info-about-obsoleted-packages-before-transaction-RhBug-1855542.patch
+Patch1:         0001-Revert-Dont-set-default-value-of-assumeyes-to-TRUE.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -23,18 +20,18 @@ BuildRequires:  pkgconfig(smartcols)
 BuildRequires:  help2man
 
 Requires:       libdnf%{?_isa} >= %{libdnf_version}
+%if 0%{?rhel} > 8 || 0%{?fedora}
+# Ensure DNF package manager configuration skeleton is installed
+Requires:       dnf-data
+%endif
 
 %description
-Micro DNF is a very minimal C implementation of DNF's install, upgrade,
-remove, repolist, and clean commands, designed to be used for doing simple
-packaging actions in containers when you don't need full-blown DNF and
-you want the tiniest useful containers possible.
+Micro DNF is a lightweight C implementation of DNF, designed to be used
+for doing simple packaging actions when you don't need full-blown DNF and
+you want the tiniest useful environments possible.
 
 That is, you don't want any interpreter stack and you want the most
 minimal environment possible so you can build up to exactly what you need.
-
-This is not a substitute for DNF for real systems, and many of DNF's
-capabilities are intentionally not implemented in Micro DNF.
 
 
 %prep
@@ -57,6 +54,24 @@ capabilities are intentionally not implemented in Micro DNF.
 %{_bindir}/%{name}
 
 %changelog
+* Thu May 20 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 3.8.0-2
+- Revert: Don't set default value of "assumeyes" to TRUE
+
+* Wed May 19 2021 Pavla Kratochvilova <pkratoch@redhat.com> - 3.8.0-1
+- Update to 3.8.0
+- Don't set default value of "assumeyes" to TRUE
+- Support for user confirmation and assumeyes, assumeno, defaultyes
+- Add commands: distro-sync, makecache
+- Add subcommands support
+- Add support for command aliases
+- Added alias "update" to "upgrade" command
+- Relicense to GPLv2+
+- Add support for setting allow_vendor_change
+- [download] Support for "--resolve", "--alldeps" and "--archlist=" arguments
+- [download] several optimizations
+- Support "--setopt=keepcache=0/1"
+- Extend "--setopt" to support repository options
+
 * Mon Feb 08 2021 Nicola Sella <nsella@redhat.com> - 3.4.0-4
 - Print info about obsoleted packages before transaction (RhBug:1855542)
 
