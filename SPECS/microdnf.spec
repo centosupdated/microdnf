@@ -1,13 +1,15 @@
 %global libdnf_version 0.62.0
 
 Name:           microdnf
-Version:        3.8.0
+Version:        3.9.1
 Release:        3%{?dist}
 Summary:        Lightweight implementation of DNF in C
 
 License:        GPLv2+
 URL:            https://github.com/rpm-software-management/microdnf
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+Patch1:         0001-Revert-leaves-Treat-recommends-as-dependencies.patch
+Patch2:         0002-Revert-Add-leaves-command.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.36.0
@@ -53,6 +55,19 @@ minimal environment possible so you can build up to exactly what you need.
 %{_bindir}/%{name}
 
 %changelog
+* Fri Jan 06 2023 Nicola Sella <nsella@redhat.com> - 3.9.1-3
+- Bump release (needed to rebuild)
+
+* Mon Oct 31 2022 Nicola Sella <nsella@redhat.com> - 3.9.1-2
+- Revert: leaves: Treat recommends as dependencies when install_weak_deps=True
+- Revert: Add leaves command
+
+* Thu Sep 22 2022 Lukas Hrazky <lhrazky@redhat.com> - 3.9.1-1
+- Update to 3.9.1
+- leaves: Treat recommends as dependencies when install_weak_deps=True
+- Add leaves command
+- Remove non-breaking space from "Size" column (RhBug:2010676)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.8.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
